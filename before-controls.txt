@@ -1,0 +1,9 @@
+▶ Local control contracts
+  ✖ F01 - explicit content policy (0.9087ms)
+  ✖ F02 - session cookie marked HttpOnly (0.282453ms)
+  ✔ F03 - encode ampersand in notice title (0.14729ms)
+  ✖ F04 - structured successful login event (0.118236ms)
+  ✖ F05 - private response caching disabled (0.100711ms)
+  ✖ F06 - browser session has SameSite policy (0.147701ms)
+  ✖ F07 - comment text uses HTML encoding (0.34085ms)
+  ✖ F08 - retired renderer absent (0.224566ms)

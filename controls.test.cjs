@@ -1,0 +1,33 @@
+'use strict';
+const {test}=require('node:test');
+const assert=require('node:assert/strict');
+const {randomUUID}=require('node:crypto');
+const {once}=require('node:events');
+const {createApp}=require('./app');
+test('Local control contracts',async t=>{
+ const password=randomUUID(), email='sample@example.invalid', events=[];
+ const data={users:[{id:5,name:'Sample',email,password,role:'student',phone:''}],
+ notices:[{id:1,title:'Arts & crafts',author:5,body:'Art',created:'2026-12-31'}],comments:[{id:1,noticeId:1,text:'Music & arts',author:5,created:'2026-12-31'}]};
+ const app=createApp({data,log:row=>events.push(row)});
+ const server=app.listen(4871,'127.0.0.1');
+ t.after(()=>server.close());
+ await once(server,'listening');
+ const get=(path,opts)=>fetch('http://127.0.0.1:4871'+path,{redirect:'manual',...opts});
+ const home=await get('/');
+ assert.equal(home.status,200);
+ const html=await home.text();
+ const res=await get('/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email,password})});
+ assert.equal(res.status,200);
+ const cookie=res.headers.get('set-cookie')||'';
+ const check=(name,value)=>t.test(name,()=>assert.ok(Boolean(value),'Control expectation unmet'));
+ await check('F01 - explicit content policy', home.headers.has('content-security-policy'));
+ await check('F02 - session cookie marked HttpOnly',/;\s*HttpOnly/i.test(cookie));
+ await check('F03 - encode ampersand in notice title',html.includes('Arts &amp; crafts'));
+ await check('F04 - structured successful login event',events.some(x=>x?.event==='login_success' && x?.requestId && x?.time));
+ await check('F05 - private response caching disabled',/no-store/.test(res.headers.get('cache-control')||''));
+ await check('F06 - browser session has SameSite policy',/SameSite=(Strict|Lax)/i.test(cookie));
+ const page=await get('/notices/1');
+ assert.equal(page.status,200);
+ await check('F07 - comment text uses HTML encoding',(await page.text()).includes('Music &amp; arts'));
+ await check('F08 - retired renderer absent',!require('node:fs').existsSync(require('node:path').join(__dirname,'vendor/markdown-lite/package.json')));
+});

@@ -1,0 +1,22 @@
+
+> vidyanta-notice-board@0.4.0 test
+> node --test --test-reporter=spec test/smoke.test.js
+
+✔ the home page lists the notices (755.419656ms)
+✔ a wrong password is refused (931.851553ms)
+✔ a logged-in student sees their own account (745.772873ms)
+✔ a student can comment on a notice (874.611798ms)
+✔ search finds notices by title (598.502082ms)
+✔ files in the uploads folder can be opened (654.691131ms)
+✔ a student can update their own phone number (870.414489ms)
+✔ faculty can post a notice (791.794138ms)
+✔ an admin can export the user list (844.340728ms)
+✔ links to pages on this site still redirect (585.583194ms)
+ℹ tests 10
+ℹ suites 0
+ℹ pass 10
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7827.999616

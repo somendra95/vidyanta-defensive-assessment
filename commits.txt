@@ -1,0 +1,9 @@
+caeb164 Extend regression coverage to F07 plain comments and F08 renderer retirement
+27fb21e Check server revocation and both expiry limits with a controlled clock
+1c5f956 Integrate F01 F02 F04 F05 F06 and preserve F03 plain text output
+3a9714c F04 Provide structured, field-limited authentication and change logging
+eb02aef F06 Restrict session cookie delivery to same-site contexts
+5224efe F02 Use opaque server sessions and HttpOnly cookies
+f885069 F05 Prevent storage of account and board responses
+3c4e05a F01 Set a restrictive document policy on all responses
+04939cc Define six synthetic functional expectations for the supplied lab

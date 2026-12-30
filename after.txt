@@ -1,0 +1,31 @@
+
+> vidyanta-notice-board@0.4.0 test
+> node --test --test-reporter=spec *.test.cjs
+
+✔ a denied action identifies actor, target and UTC time (3.489011ms)
+✔ passwords, hashes, headers, tokens, cookies, bodies and arbitrary fields are excluded (0.606412ms)
+✔ unregistered URLs, raw reasons and injected lines never reach output (0.354104ms)
+✔ unknown events are rejected without reflecting the input (1.164098ms)
+✔ shared loopback address does not merge requests (0.44261ms)
+✔ failed sign-in is anonymous without a verified identity (0.295914ms)
+✔ startup works without an HTTP context (10.51182ms)
+✔ sensitive account changes are flagged even on success (0.383399ms)
+▶ Local control contracts
+  ✔ F01 - explicit content policy (0.663209ms)
+  ✔ F02 - session cookie marked HttpOnly (0.079192ms)
+  ✔ F03 - encode ampersand in notice title (0.065191ms)
+  ✔ F04 - structured successful login event (0.076357ms)
+  ✔ F05 - private response caching disabled (0.055075ms)
+  ✔ F06 - browser session has SameSite policy (0.067433ms)
+  ✔ F07 - comment text uses HTML encoding (0.213067ms)
+  ✔ F08 - retired renderer absent (0.09781ms)
+✔ Local control contracts (552.710435ms)
+✔ Session lifetime and revocation using a controlled clock (1.70485ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 768.300417
